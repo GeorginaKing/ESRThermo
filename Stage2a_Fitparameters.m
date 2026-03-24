@@ -64,6 +64,8 @@ for i=1:nt                                                                  % lo
     NAT = mean(NAT./max(ESR_out)); 
     if length(NAT)>1; sNAT = std(NAT./max(ESR_out)); else; sNAT = NAT.*0.05; end
 
+    ESR_out = ESR_out./max(ESR_out);
+
     ok = isfinite(x_out);
     x = x_out(ok); y = ESR_out(ok);
 
