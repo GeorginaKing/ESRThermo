@@ -85,7 +85,8 @@ nNmod = zeros(niter,nstep,nt);
 %% Run the INVERSION in parallel %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%% Loop through the different Monte Carlo iterations (different Tt paths)
-parfor i = 1:niter
+%parfor i = 1:niter
+    for i = 1:niter
     Tmin = Tsurf-(TsurfErr*(-1+2*rand));                                    % Tmin plus or minus uncertainty
     
     %%% Create a random path
@@ -107,23 +108,22 @@ parfor i = 1:niter
         if SAR_fittype==1  % SSE fit
             if ITH_fittype==2       % GOK
                 v(:,k) = trapping_SSE_GOK(time,temp,kp(k));
-            elseif ITH_fittype==3   % GAUSS
-                v(:,k) = trapping_SSE_GAUSS(time,temp,kp(k));
+            elseif ITH_fittype==3   % GDE
+                v(:,k) = trapping_SSE_GDE(time,temp,kp(k));
             end
-            
             
         elseif SAR_fittype==2  % GOK fit
             if ITH_fittype==2       % GOK
                 v(:,k) = trapping_GOK_GOK(time,temp,kp(k));
-            elseif ITH_fittype==3   % GAUSS
-                v(:,k) = trapping_GOK_GAUSS(time,temp,kp(k));
+            elseif ITH_fittype==3   % GDE
+                v(:,k) = trapping_GOK_GDE(time,temp,kp(k));
             end
             
         elseif SAR_fittype==3	% LIN fit
             if ITH_fittype==2       % GOK
                 v(:,k) = trapping_LIN_GOK(time,temp,kp(k));
-            elseif ITH_fittype==3   % GAUSS
-                v(:,k) = trapping_LIN_GAUSS(time,temp,kp(k));
+            elseif ITH_fittype==3   % GDE
+                v(:,k) = trapping_LIN_GDE(time,temp,kp(k));
             end
         end
         

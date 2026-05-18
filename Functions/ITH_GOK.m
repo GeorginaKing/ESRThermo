@@ -1,9 +1,9 @@
-%% Fits ITL data to a GOK model %%
+%% Fits ITH data to a GOK model %%
 
 % Georgina King [georgina.king@unil.ch], 2015
 
 
-function out = ITL_GOK(beta,t)
+function out = ITH_GOK(beta,t)
 
 global isoT measESR
 

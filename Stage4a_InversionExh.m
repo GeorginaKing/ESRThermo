@@ -226,23 +226,23 @@ parfor i=1:niter
                 nNf = trapping_SSE_FOK(timeM,tempM,kp(k));
             elseif ITH_fittype==2    % GOK
                 nNf = trapping_SSE_GOK(timeM,tempM,kp(k));
-            elseif ITH_fittype==3    % GAUSS
-                nNf = trapping_SSE_GAUSS(timeM,tempM,kp(k));
+            elseif ITH_fittype==3    % GDE
+                nNf = trapping_SSE_GDE(timeM,tempM,kp(k));
             end
             
             
         elseif SAR_fittype==2  % GOK fit
             if ITH_fittype==2        % GOK
                 nNf = trapping_GOK_GOK(timeM,tempM,kp(k));
-            elseif ITH_fittype==3    % GAUSS
-                nNf = trapping_GOK_GAUSS(timeM,tempM,kp(k));
+            elseif ITH_fittype==3    % GDE
+                nNf = trapping_GOK_GDE(timeM,tempM,kp(k));
             end
             
         elseif SAR_fittype==3	% LIN fit
             if ITH_fittype==2        % GOK
                 nNf = trapping_LIN_GOK(timeM,tempM,kp(k));
-            elseif ITH_fittype==3    % GAUSS
-                nNf = trapping_LIN_GAUSS(timeM,tempM,kp(k));
+            elseif ITH_fittype==3    % GDE
+                nNf = trapping_LIN_GDE(timeM,tempM,kp(k));
             end
         end
         

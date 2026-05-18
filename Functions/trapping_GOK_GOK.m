@@ -19,29 +19,29 @@ E = kparams.Et(1);
 b = kparams.GOK_b(1);
 a = kparams.GOK_a(1);
 
-
 %%% Define constants
 kb = 8.617343e-5;                                                           % Boltzmann constant [eV/K]
-Hs = 3e15;                                                                  % Hs=s_ath value after Huntley (2006) J. Phys. D.
 magic_ratio = ddot/D0;
 Ma = 1e6*365.25*24*3600;                                                    % 1 [Myr] in [s]
 nstep = length(time);
 dt = ((max(time)-min(time))/(nstep-1))*Ma;                                  % time step in [s]
 
 %%% Precompute nN for the random Tt path (Euler integration method)
-nN=zeros(nstep);
+nN=zeros(1,nstep);
 T = temp+273.15;
 
 %%% Loop through the time steps
 for i=2:nstep
 
-    %%% Compute inv_tauth for the current time step (1 x 1)
-    inv_tauth = s*exp(-E/(kb*T(i-1))); %convert to Ma
+    %%% Compute inv_tauth for the current time step
+    inv_tauth = s*exp(-E/(kb*T(i-1)));
 
-    %%% Compute xkd and xk for all combinations of rprime for the current time step (1 x nrp)
-    xkd = -a*magic_ratio*(1-nN(i-1,:)).^(a-1)-b*inv_tauth;
-    xk = magic_ratio*(1-nN(i-1,:)).^a-inv_tauth.*(nN(i-1,:)).^b;
-    nN(i,:) = nN(i-1,:)+dt*xk./(1-dt*xkd);
+    %%% Compute xkd and xk for the current time step
+    xkd = -a*magic_ratio*(1-nN(i-1)).^(a-1)-b*inv_tauth*nN(i-1).^(b-1);
+    xk = magic_ratio*(1-nN(i-1)).^a-inv_tauth.*(nN(i-1)).^b;
+
+    nN(i) = nN(i-1)+dt*xk./(1-dt*xkd);
+
 end
 
-nNf = nN(:,1);
+nNf = nN;

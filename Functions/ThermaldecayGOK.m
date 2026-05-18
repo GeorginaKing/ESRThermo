@@ -15,4 +15,4 @@ kb = 8.617343e-5;                                                           % Bo
 K =@(x) s.*exp(-E./kb./(x+273.15));
 
 %%% Compute the isothermal holding data
-nN = (1-(1-b).*K(T).*t).^(1./(1-b));       
+nN = (1-(1-b).*K(T).*t).^(1./(1-b));         

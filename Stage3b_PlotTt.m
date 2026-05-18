@@ -136,7 +136,7 @@ axis([min(SignalNumber)-1 max(SignalNumber)+1 0 1]);
 if SAR_fittype==1 ||  SAR_fittype==2
     ylabel('(n/N)'); ylim([0 1]);
 elseif SAR_fittype==3
-    ylabel('De (Gy)');
+    ylabel('De (Gy)'); ylim([0 5000]);
 end
 
 %%% Define the colorbar to correspond to the misfit of the accepted data

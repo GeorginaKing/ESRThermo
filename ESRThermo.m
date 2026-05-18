@@ -24,18 +24,34 @@ addpath('./Data/');
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%% List of file names %%%
-filenamevec = {'TTY-A05'};%'TTY-A05-Al';'TTY-A05-Ti'};
+filenamevec = {'TTY-A05'};%'TTY-A05-Al'
+
+% to test the LIN fit: filenamevec = {'KRG06'}; nSARvec = [2]; nITHvec = [3];
 
 %%% Number of measurements %%%
-nSARvec	    =   [3;3];          % number of SAR measurements
-nITHvec     =   [4;4];          % number of isothermal decay temperatures
+nSARvec	    =   [3;3;3];        % number of SAR measurements
+nITHvec     =   [4;4;4];        % number of isothermal decay temperatures
 
 %%% Select models %%%
-SAR_fittype     =   1;          % 1=SSE; 2=GOK; 3=LIN
-ITH_fittype     =   3;          % 2=GOK; 3=GAUSS
+SAR_fittype     =   3;          % 1=SSE; 2=GOK; 3=LIN
+ITH_fittype     =   3;          % 2=GOK; 3=GDE
 
 if SAR_fittype==1; SAR_MODEL='SSE'; elseif SAR_fittype==2; SAR_MODEL='GOK'; elseif SAR_fittype==3; SAR_MODEL='LIN'; end
-if ITH_fittype==2; ITH_MODEL='GOK'; elseif ITH_fittype==3; ITH_MODEL='GAUSS'; end
+if ITH_fittype==2; ITH_MODEL='GOK'; elseif ITH_fittype==3; ITH_MODEL='GDE'; end
+
+if ~ismember(SAR_fittype, [1 2 3])
+    disp('ERROR: Invalid SAR_fittype');
+    return
+end
+if ~ismember(ITH_fittype, [2 3])
+    disp('ERROR: Invalid ITH_fittype');
+    return
+end
+
+if SAR_fittype==3 && ITH_fittype==2
+    error('ERROR: LIN+GOK combination is not implemented.');
+    return
+end
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

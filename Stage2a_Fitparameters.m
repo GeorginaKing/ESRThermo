@@ -64,7 +64,7 @@ for i=1:nt                                                                  % lo
     NAT = mean(NAT./max(ESR_out)); 
     if length(NAT)>1; sNAT = std(NAT./max(ESR_out)); else; sNAT = NAT.*0.05; end
 
-    ESR_out = ESR_out./max(ESR_out);
+    ESR_out = ESR_out./max(ESR_out); 
 
     ok = isfinite(x_out);
     x = x_out(ok); y = ESR_out(ok);
@@ -149,7 +149,7 @@ for i=1:nt                                                                  % lo
 
         xx = [modvec fliplr(modvec)]'; delta = vertcat(d(:,1), flipud(d(:,2)))';
 
-        %%% Calculate De [s]
+        %%% Calculate De [s]? or [Gy]?
         De_interp = (interp1(Ypred,modvec,[NAT NAT+sNAT NAT-sNAT], 'linear')); % extract De from dose response curve
         sDe_interp = ((De_interp(2)-De_interp(1))+(De_interp(1)-De_interp(3)))/2;
 
@@ -190,16 +190,16 @@ for i=1:nt                                                                  % lo
         Et = beta3(2); sEt = mean(sigma3(2,:));
         GOK_b = beta3(3); sGOK_b = mean(sigma3(3,:));
 
-    %%% Gauss model, GAUSS %%%
-    elseif ITH_fittype==3 % GAUSS model
+    %%% Gaussian distribution of energies model, GDE %%%
+    elseif ITH_fittype==3 % GDE model
 
         %%% nlinfit solution
         beta03 = [10 1.4 0.5]';                                             % initial estimates of s [s-1], mu(Et) [eV], sigma(Et) [eV]
-        [beta3,R,J,Cov,~] = nlinfit(ithx,ithy,@ITH_GAUSS,beta03);
+        [beta3,R,J,Cov,~] = nlinfit(ithx,ithy,@ITH_GDE,beta03);
 
         %%% Confidence intervals
         measESR = tvec;                                                     % redefine time dimension for model
-        [IsoPred,delta2] = nlpredci(@ITH_GAUSS,tmat(:),beta3,R,'covar',Cov,'alpha',.05,'predopt','curve');
+        [IsoPred,delta2] = nlpredci(@ITH_GDE,tmat(:),beta3,R,'covar',Cov,'alpha',.05,'predopt','curve');
         sbeta3 = nlparci(beta3,R,'covar',Cov,'alpha',1-.68);
         sigma3 = [abs(beta3-sbeta3(:,1)),abs(beta3-sbeta3(:,2))];           % calculates parameter lower and upper uncertainties
 
@@ -217,15 +217,15 @@ for i=1:nt                                                                  % lo
 
     records(i).params.De = [De,sDe];                                        % in [Gy]
     if SAR_fittype==3; records(i).params.D0 = [NaN,NaN];                    % for LIN model
-    else records(i).params.D0 = [D0,sD0]; end                               % for GOK and GAUSS models, in [Gy]
+    else records(i).params.D0 = [D0,sD0]; end                               % for GOK and GDE models, in [Gy]
     if SAR_fittype==2; records(i).params.GOK_a = [GOK_a,sGOK_a];            % for GOK model
-    else records(i).params.GOK_a = [NaN,NaN]; end                           % for LIN and GAUSS models
+    else records(i).params.GOK_a = [NaN,NaN]; end                           % for LIN and GDE models
     
     records(i).params.s10 = [s10,ss10];                                     % in [s-1]
     records(i).params.Et = [Et,sEt];                                        % in [eV] 
     if ITH_fittype==2; records(i).params.GOK_b = [GOK_b,sGOK_b];            % for GOK model
-    else records(i).params.GOK_b = [NaN,NaN]; end                           % for GAUSS model
-    if ITH_fittype==3; records(i).params.sigmaEt = [sigmaEt,ssigmaEt];      % for GAUSS model, in [eV]
+    else records(i).params.GOK_b = [NaN,NaN]; end                           % for GDE model
+    if ITH_fittype==3; records(i).params.sigmaEt = [sigmaEt,ssigmaEt];      % for GDE model, in [eV]
     else records(i).params.sigmaEt = [NaN,NaN]; end                         % for GOK model
 
     AgeESR = records(i).params.De(1)./(records(i).params.natDdot(1).*ka);
@@ -233,7 +233,7 @@ for i=1:nt                                                                  % lo
     records(i).params.AgeESR = [AgeESR,sAgeESR];
 
     if SAR_fittype==3; records(i).params.nNnat = [NaN,NaN];                 % for LIN model
-    else records(i).params.nNnat = [nNnat,snNnat]; end                      % for GOK and GAUSS models
+    else records(i).params.nNnat = [nNnat,snNnat]; end                      % for GOK and GDE models
 
     records(i).SAR_model = SAR_MODEL;
     records(i).ITH_model = ITH_MODEL;
